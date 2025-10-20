@@ -1,0 +1,104 @@
+﻿<!doctype html>
+
+<title>Words</title>
+
+<style>
+body { font-family: calibri }
+</style>
+
+<h1>Words</h1>
+
+<h2>Create a list of English or French words corresponding to your preferences</h2>
+
+<p><b>Language:</b> <input type=radio name=lang id=l1 checked> English (US) <input type=radio name=lang id=l2> French
+<p><b>Corpus:</b> <input type=radio name=corpus id=c1 checked> Top 10 000 words <input type=radio name=corpus id=c2> Scrabble words <input type=radio name=corpus id=c3> All words (kinda official but includes weird stuff)
+<p><b>Order:</b> <input type=radio name=order id=o1 checked> By length <input type=radio name=order id=o2> Alphabetically 
+<p><b>Words with accentuated letters (é, â, ç, etc.):</b> <input type=radio name=accent id=a1 checked> Keep as-is <input type=radio name=accent id=a2> Normalize (without accents)  <input type=radio name=accent id=a3> Remove
+<p><b>Words with non-letter chars (- ' . / etc.):</b> <input type=radio name=non id=z1 checked> Keep as-is <input type=radio name=non id=z2> Remove
+<p><b>Number of letters:</b> <input type=checkbox id=n1 checked> 1 <input type=checkbox id=n2 checked> 2 <input type=checkbox id=n3 checked> 3 <input type=checkbox id=n4 checked> 4 <input type=checkbox id=n5 checked> 5 <input type=checkbox id=n6 checked> 6 <input type=checkbox id=n7 checked> 7 <input type=checkbox id=n8 checked> 8 <input type=checkbox id=n9 checked> 9 <input type=checkbox id=n10 checked> 10 <input type=checkbox id=n11 checked> 11 <input type=checkbox id=n12 checked> 12 <input type=checkbox id=n13 checked> 13 <input type=checkbox id=n14 checked> 14 <input type=checkbox id=n15 checked> 15+
+<p><b>Allow repeated letters inside a word:</b> <input type=checkbox id=r1 checked>
+<p><b>Display:</b> <input type=radio name=display id=d1 checked> Lowercase <input type=radio name=display id=d2> Uppercase
+<p><b>Format:</b> <input type=radio name=format id=f1 checked> Text <input type=radio name=format id=f2> JSON
+<p><button id=go>GO</button>
+
+<p><textarea id=out cols=90 rows=20></textarea>
+<p>Word count: <input id=out2>
+<p><hr>
+<p>Sources: <a href="https://github.com/dwyl/english-words">1</a> <a href="https://github.com/first20hours/google-10000-english?tab=readme-ov-file">2</a> <a href="https://github.com/words/an-array-of-french-words">3</a> <a href="https://github.com/oprogramador/most-common-words-by-language">4</a> <a href="https://github.com/kamilmielnik/scrabble-dictionaries">5</a>
+<script src=english.js></script>
+<script src=english10k.js></script>
+<script src=englishscrabble.js></script>
+<script src=french.js></script>
+<script src=french10k.js></script>
+<script src=frenchscrabble.js></script>
+<script>
+
+// GO
+go.onclick = () => {
+  go.disabled = true;
+  var dico;
+  
+  // Choose dico
+  if(l1.checked){
+    if(c1.checked) dico = JSON.parse(JSON.stringify(english10k));
+    else if(c2.checked) dico = JSON.parse(JSON.stringify(englishscrabble));
+    else if(c3.checked) dico = JSON.parse(JSON.stringify(english));
+  }
+  else if(l2.checked){
+    if(c1.checked) dico = JSON.parse(JSON.stringify(french10k));
+    else if(c2.checked) dico = JSON.parse(JSON.stringify(frenchscrabble));
+    else if(c3.checked) dico = JSON.parse(JSON.stringify(french));
+  }
+  
+  // Order
+  if(o1.checked) dico = dico.sort((a,b)=>a.localeCompare(b)).sort((a,b)=>a.length-b.length);
+  else if(o2.checked) dico = dico.sort((a,b)=>a.localeCompare(b));
+  
+  for(i = dico.length; i--;){
+
+    // Accents
+    if(a2.checked){
+      dico[i] = dico[i].normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    }
+    else if(a3.checked){
+      if(!dico[i].match(/^[a-zA-Z0-9.\/!'&-]+$/)) { dico.splice(i,1); continue; }
+    }
+    
+    // Non-letters
+    if(z2.checked){
+      if(!dico[i].match(/^[a-zA-Z]+$/)) { dico.splice(i,1); continue; }
+    }
+    
+    // Number of letters
+    for(j = 14;j--;){
+      if(dico[i].length == j && !window["n" + j].checked) { dico.splice(i,1); break; }
+    }
+    if(dico[i].length >= 14 && !window["n15"].checked) { dico.splice(i,1); continue; }
+    
+    // Repeated letters
+    if(!r1.checked){
+      if(/(.).*\1/.test(dico[i])) { dico.splice(i,1); continue; }
+    }
+    
+    // Display
+    if(d1.checked){ dico[i] = dico[i].toLowerCase(); }
+    else if(d2.checked){ dico[i] = dico[i].toUpperCase(); }
+    
+  }
+  
+  // Dedup
+  var set = new Set(dico);
+  dico = Array.from(set);
+  
+  // Format
+  var txt;
+  if(f1.checked){ txt = dico + ""; }
+  else if(f2.checked){ txt = JSON.stringify(dico) }
+  
+  out.innerHTML = txt;
+  out2.value = dico.length;
+  
+  go.disabled = false;
+}
+</script>
+
