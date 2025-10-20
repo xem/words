@@ -73,6 +73,9 @@ go.onclick = () => {
     for(j = 14;j--;){
       if(dico[i].length == j && !window["n" + j].checked) { dico.splice(i,1); break; }
     }
+    
+    if(!dico[i]) continue;
+    
     if(dico[i].length >= 14 && !window["n15"].checked) { dico.splice(i,1); continue; }
     
     // Repeated letters
