@@ -10,8 +10,8 @@ body { font-family: calibri }
 
 <h2>Create a list of English or French words corresponding to your preferences</h2>
 
-<p><b>Language:</b> <input type=radio name=lang id=l1 checked> English (US) <input type=radio name=lang id=l2> French
-<p><b>Corpus:</b> <input type=radio name=corpus id=c1 checked> Top 10 000 words <input type=radio name=corpus id=c2> Scrabble words <input type=radio name=corpus id=c3> All words (kinda official but includes weird stuff)
+<p><b>Language:</b> <input type=radio name=lang id=l1 checked> English <input type=radio name=lang id=l2> French
+<p><b>Corpus:</b> <input type=radio name=corpus id=c1 checked> Top 10 000 words <input type=radio name=corpus id=c2> Scrabble words (NWL2023 / ODS8+9) <input type=radio name=corpus id=c3> All words (kinda official but includes weird stuff)
 <p><b>Order:</b> <input type=radio name=order id=o1 checked> By length <input type=radio name=order id=o2> Alphabetically 
 <p><b>Words with accentuated letters (é, â, ç, etc.):</b> <input type=radio name=accent id=a1 checked> Keep as-is <input type=radio name=accent id=a2> Normalize (without accents)  <input type=radio name=accent id=a3> Remove
 <p><b>Words with non-letter chars (- ' . / etc.):</b> <input type=radio name=non id=z1 checked> Keep as-is <input type=radio name=non id=z2> Remove
@@ -24,7 +24,7 @@ body { font-family: calibri }
 <p><textarea id=out cols=90 rows=20></textarea>
 <p>Word count: <input id=out2>
 <p><hr>
-<p>Sources: <a href="https://github.com/dwyl/english-words">1</a> <a href="https://github.com/first20hours/google-10000-english?tab=readme-ov-file">2</a> <a href="https://github.com/words/an-array-of-french-words">3</a> <a href="https://github.com/oprogramador/most-common-words-by-language">4</a> <a href="https://github.com/kamilmielnik/scrabble-dictionaries">5</a>
+<p>Sources: <a href="https://github.com/dwyl/english-words">1</a> <a href="https://github.com/first20hours/google-10000-english?tab=readme-ov-file">2</a> <a href="https://github.com/words/an-array-of-french-words">3</a> <a href="https://github.com/oprogramador/most-common-words-by-language">4</a> <a href="https://github.com/kamilmielnik/scrabble-dictionaries">5</a> <a href="https://github.com/scrabblewords/scrabblewords/tree/main">6</a> <a href="https://seps.flibuste.net/ods9?v=2">7</a>
 <script src=english.js></script>
 <script src=english10k.js></script>
 <script src=englishscrabble.js></script>
